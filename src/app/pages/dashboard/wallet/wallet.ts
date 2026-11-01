@@ -10,7 +10,7 @@ import { CardGrid } from '../../../components/card-grid/card-grid';
 import { Stat } from '../../../components/stat/stat';
 
 @Component({
-  imports: [DashHeader, Card, Button, TitleInput, Page, CardGrid, Stat],
+  imports: [DashHeader, Card, Button, TitleInput, Page, CardGrid, Stat, RoundBox],
   selector: 'vira-wallet',
   styleUrl: './wallet.css',
   templateUrl: './wallet.html',
