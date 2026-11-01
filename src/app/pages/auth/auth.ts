@@ -38,7 +38,7 @@ export class Auth {
     minLength(s.password, 8, { message: 'حداقل ۸ کاراکتر' });
   });
 
-  card = model<'login' | 'signup'>('signup');
+  card = model<'login' | 'signup'>('login');
 
   loginSubmit(e: Event) {
     e.preventDefault();

@@ -10,15 +10,17 @@ import { ToastService } from '../../../shared/toast.service';
 import { Page } from '../../../components/page/page';
 import { CardGrid } from '../../../components/card-grid/card-grid';
 import { Stat } from '../../../components/stat/stat';
+import { TelemtryChart } from '../../../components/telemtry-chart/telemtry-chart';
 
 @Component({
-  imports: [DashHeader, Notification, Button, Card, Pie, HBar, Page, CardGrid, Stat],
+  imports: [DashHeader, Notification, Button, Card, Pie, HBar, Page, CardGrid, Stat, TelemtryChart],
   selector: 'vira-overview',
   styleUrl: './overview.css',
   templateUrl: './overview.html',
 })
 export class Overview {
   private toaster = inject(ToastService);
+
 
   test() {
     this.toaster.show("به زودی", { kind: 'success' })

@@ -29,11 +29,22 @@
         </div>
       </content>
     </vira-card>
-    <vira-card title="دستگاه های متصل">
+    <vira-card title="دستگاه های متصل" class="col-span-2">
       <content>
         <div class="w-full flex flex-col justify-center gap-1 p-4">
           <vira-stat value="42">از 50</vira-stat>
           <vira-hbar [percent]="84" />
+        </div>
+      </content>
+    </vira-card>
+    <vira-card title="میزان استفاده" class="col-span-3 row-span-2">
+      <content>
+        <div class="flex flex-col gap-2 p-4">
+          <div class="w-1/2 flex flex-col justify-center gap-2">
+            <vira-stat value="4.1 میلیون">از 5 میلیون</vira-stat>
+            <vira-hbar [percent]="84" />
+          </div>
+          <vira-telemtry-chart />
         </div>
       </content>
     </vira-card>
