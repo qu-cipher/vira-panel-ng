@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { DashHeader } from '../../../components/dash-header/dash-header';
+import { DashHeader } from '../../../layout/dash-header/dash-header';
 import { Button } from '../../../components/button/button';
 import { Notification } from '../../../components/notification/notification';
 import { Card } from '../../../components/card/card';

@@ -1,5 +1,5 @@
 import { Component, model, signal } from '@angular/core';
-import { DashHeader } from '../../../components/dash-header/dash-header';
+import { DashHeader } from '../../../layout/dash-header/dash-header';
 import { Button } from '../../../components/button/button';
 import { Switch } from '../../../components/switch/switch';
 import { TitleInput } from '../../../components/title-input/title-input';

@@ -8,7 +8,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './nav-item.html',
 })
 export class NavItem {
-  kind = input<'overview' | 'plans' | 'wallet' | 'profile' | 'settings'>('overview');
+  kind = input<'home' | 'plans' | 'wallet' | 'profile' | 'settings' | 'overview' | 'pricing' | 'users'>('home');
   text = input('overview');
   link = input.required<string>();
 }

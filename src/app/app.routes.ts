@@ -9,6 +9,7 @@ import { Profile } from './pages/dashboard/profile/profile';
 import { NotFound } from './pages/not-found/not-found';
 import { Settings } from './pages/dashboard/settings/settings';
 import { Test } from './pages/test/test';
+import { Admin } from './pages/admin/admin';
 
 export const routes: Routes = [
     { path: '', component: Home },
@@ -26,6 +27,16 @@ export const routes: Routes = [
         ],
     },
     { path: 'dashboard', redirectTo: 'dash' },
+    {
+        path: 'admin',
+        component: Admin,
+        children: [
+            {
+                path: '',
+                loadComponent: () => import('./pages/admin/overview/overview').then((m) => m.Overview),
+          },
+        ],
+    },
     { path: 'test', component: Test },
     { path: '**', component: NotFound }
 ];

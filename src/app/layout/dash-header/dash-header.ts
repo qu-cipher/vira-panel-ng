@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { RoundBox } from '../round-box/round-box';
+import { RoundBox } from '../../components/round-box/round-box';
 
 @Component({
   imports: [RoundBox],

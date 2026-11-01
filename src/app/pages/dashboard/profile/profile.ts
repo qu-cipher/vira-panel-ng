@@ -1,5 +1,5 @@
 import { Component, computed, linkedSignal, signal } from '@angular/core';
-import { DashHeader } from '../../../components/dash-header/dash-header';
+import { DashHeader } from '../../../layout/dash-header/dash-header';
 import { TitleInput } from '../../../components/title-input/title-input';
 import { Button } from '../../../components/button/button';
 import { Dropdown, DropdownOption } from '../../../components/dropdown/dropdown';

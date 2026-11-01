@@ -1,5 +1,10 @@
 <div dir="rtl" class="w-full h-full flex bg-gray-100 dark:bg-black">
-    <vira-sidebar class="shrink-0" />
+    <vira-sidebar class="shrink-0">
+      <vira-nav-item text="داشبورد" link="/dash/overview" />
+      <vira-nav-item kind="plans" text="پلن ها" link="/dash/plans" />
+      <vira-nav-item kind="wallet" text="کیف پول" link="/dash/wallet" />
+      <vira-nav-item kind="settings" text="تنظیمات" link="/dash/settings" />
+    </vira-sidebar>
     <main class="flex-1 min-w-0 overflow-y-auto">
         <router-outlet />
     </main>
