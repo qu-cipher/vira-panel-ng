@@ -23,6 +23,7 @@ export interface UserPlan {
   plan: Plan;
   planActivation: string | null;  // Timestamp as ISO string
   planExpiration: string | null;  // Timestamp as ISO string
+  period: PlanPeriod;
 }
 
 export enum UserRole {
@@ -33,6 +34,14 @@ export enum UserRole {
 export enum UserConsumerType {
   COMMON = 'COMMON',
   LEGAL = 'LEGAL'
+}
+
+export enum PlanPeriod {
+    MONTHLY = 'MONTHLY',
+    TWO_MONTHS = 'TWO_MONTHS',
+    THREE_MONTHS = 'THREE_MONTHS',
+    SIX_MONTHS = 'SIX_MONTHS',
+    YEARLY = 'YEARLY'
 }
 
 export interface UserResponse {

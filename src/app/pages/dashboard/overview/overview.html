@@ -1,24 +1,26 @@
 <vira-dash-header title="داشبورد" desc="نگاه کلی به اشتراک"/>
 <vira-page>
-  <vira-notification
+  <!-- <vira-notification
     title="مصرف پیام‌های تله‌متری به ۸۲٪ سقف ماهانه رسیده است."
     desc="با روند فعلی تا پایان دوره حدود ۵٫۹ میلیون پیام (۱۱۸٪) ارسال می‌شود. پلن «سازمانی» این حجم را پوشش می‌دهد.">
     <vira-button (click)="test()">مقایسه پلن‌ها</vira-button>
     <vira-button kind="mint">ارتقا به سازمانی</vira-button>
-  </vira-notification>
+  </vira-notification> -->
+
   <vira-card-grid>
     <vira-card title="اشتراک فعلی" class="col-span-2">
+      @if(this.plan()) {
       <content>
         <div class="w-full flex items-center justify-between gap-6 p-4">
           <div class="flex flex-col gap-4 min-w-0">
-            <h1 class="text-2xl font-[kufi]">حرفه‌ای</h1>
+            <h1 class="text-2xl font-[kufi]">{{ this.plan()?.plan.name }}</h1>
             <div class="grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-1">
               <span class="font-bold">دوره</span>
-              <span class="text-sm text-black/50 dark:text-white/50">سه‌ماهه</span>
+              <span class="text-sm text-black/50 dark:text-white/50">{{ this.persianPeriod(this.plan()?.period) }}</span>
               <span class="font-bold">انقضا</span>
-              <span class="text-sm text-black/50 dark:text-white/50">۱۴۰۵/۰۸/۰۲</span>
-              <span class="font-bold">سقف</span>
-              <span class="text-sm text-black/50 dark:text-white/50">۵۰ دستگاه · ۵ میلیون پیام/ماه</span>
+              <span class="text-sm text-black/50 dark:text-white/50">{{ this.toPersianDate(this.plan()?.planExpiration!) }}</span>
+              <!-- <span class="font-bold">سقف</span>
+              <span class="text-sm text-black/50 dark:text-white/50">۵۰ دستگاه · ۵ میلیون پیام/ماه</span> -->
             </div>
             <div class="flex flex-wrap gap-2">
               <vira-button kind="mint">تمدید اشتراک</vira-button>
@@ -28,7 +30,16 @@
           <vira-pie class="shrink-0 size-28 sm:size-36" />
         </div>
       </content>
+      }
+      @else {
+      <content>
+        <div class="w-full flex items-center justify-between gap-6 p-4">
+          <h1 class="text-2xl">شما اشتراک فعالی ندارید</h1>
+        </div>
+      </content>
+      }
     </vira-card>
+
     <vira-card title="دستگاه های متصل" class="col-span-2">
       <content>
         <div class="w-full flex flex-col justify-center gap-1 p-4">
@@ -37,6 +48,7 @@
         </div>
       </content>
     </vira-card>
+
     <vira-card title="میزان استفاده" class="col-span-4 row-span-2">
       <content>
         <div class="flex flex-col gap-2 p-4">
@@ -48,5 +60,6 @@
         </div>
       </content>
     </vira-card>
+
   </vira-card-grid>
 </vira-page>

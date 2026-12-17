@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { LoginModel } from "./types/auth.model";
-import { UserResponse } from "./types/user.model";
+import { UserPlan, UserResponse } from "./types/user.model";
 import { env } from "./env.dev";
 
 @Injectable({
@@ -33,13 +33,19 @@ export class UserService {
 
     getUserData(token: string) {
         return this.http.get<UserResponse>(`${env.api}/user/get`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+            headers: { 'Authorization': `Bearer ${token}` }
         });
     }
 
     getUserRole(token: string) {
         return this.http.get<string>(`${env.api}/user/get/role`, {
-        headers: { 'Authorization': `Bearer ${token}` }
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+    }
+    
+    getUserPlan(token: string) {
+        return this.http.get<UserPlan>(`${env.api}/user/get/plan`, {
+            headers: { 'Authorization': `Bearer ${token}` }
         });
     }
 
