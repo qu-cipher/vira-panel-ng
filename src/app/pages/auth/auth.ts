@@ -75,14 +75,7 @@ export class Auth {
       },
 
       error: (err: HttpErrorResponse) => {
-        this.log("AUTH", `Login request ended up with errors!`);
-        this.log("AUTH", `* Error:`, err.error);
-        this.log("AUTH", `* Error type: ${err.type}`);
-        this.log("AUTH", `* Error name: ${err.name}`);
-        this.log("AUTH", `* Error code: ${err.status}`);
-        this.log("AUTH", `* Error message: ${err.message}`);
-        this.log("AUTH", `* Error headers:`, err.headers);
-        this.log("AUTH", `* Error url: ${err.url}`);
+        this.log("AUTH", "Failed to login ", err);
 
         switch (err.status) {
           case 401: {

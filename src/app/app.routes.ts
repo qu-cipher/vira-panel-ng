@@ -25,6 +25,7 @@ export const routes: Routes = [
             { path: 'wallet', component: Wallet },
             { path: 'profile', component: Profile },
             { path: 'settings', component: Settings },
+            { path: '**', redirectTo: 'overview' }
         ],
     },
     { path: 'dashboard', redirectTo: 'dash' },

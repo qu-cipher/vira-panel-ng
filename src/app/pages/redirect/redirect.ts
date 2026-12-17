@@ -52,16 +52,10 @@ export class Redirect implements OnInit {
                 }
             },
             error: (err: HttpErrorResponse) => {
-                this.log("REDIRECTOR", `User type request ended with errors!`);
-                this.log("REDIRECTOR", `* Error:`, err.error);
-                this.log("REDIRECTOR", `* Error type: ${err.type}`);
-                this.log("REDIRECTOR", `* Error name: ${err.name}`);
-                this.log("REDIRECTOR", `* Error code: ${err.status}`);
-                this.log("REDIRECTOR", `* Error message: ${err.message}`);
-                this.log("REDIRECTOR", `* Error headers:`, err.headers);
-                this.log("REDIRECTOR", `* Error url: ${err.url}`);
+                this.log("REDIRECTOR", "Failed to get user type ", err);
 
                 this.toast.show("خطای ناشناخته", { kind: "error" });
+                this.service.deAuth();
                 this.router.navigate(['/auth/login']);
             }
         });
