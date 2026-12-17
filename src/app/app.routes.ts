@@ -2,7 +2,8 @@ import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { Auth } from './pages/auth/auth';
 import { Dashboard } from './pages/dashboard/dashboard';
-import { Overview } from './pages/dashboard/overview/overview';
+import { Overview as DashOverview} from './pages/dashboard/overview/overview';
+import { Overview as AdminOverview} from './pages/admin/overview/overview';
 import { Plans } from './pages/dashboard/plans/plans';
 import { Wallet } from './pages/dashboard/wallet/wallet';
 import { Profile } from './pages/dashboard/profile/profile';
@@ -10,6 +11,7 @@ import { NotFound } from './pages/not-found/not-found';
 import { Settings } from './pages/dashboard/settings/settings';
 import { Test } from './pages/test/test';
 import { Admin } from './pages/admin/admin';
+import { Redirect } from './pages/redirect/redirect';
 
 export const routes: Routes = [
     { path: '', component: Home },
@@ -18,8 +20,7 @@ export const routes: Routes = [
         path: 'dash',
         component: Dashboard,
         children: [
-            { path: '', redirectTo: 'overview', pathMatch: 'full' },
-            { path: 'overview', component: Overview },
+            { path: 'overview', component: DashOverview },
             { path: 'plans', component: Plans },
             { path: 'wallet', component: Wallet },
             { path: 'profile', component: Profile },
@@ -33,10 +34,11 @@ export const routes: Routes = [
         children: [
             {
                 path: '',
-                loadComponent: () => import('./pages/admin/overview/overview').then((m) => m.Overview),
-          },
+                component: AdminOverview
+            },
         ],
     },
+    { path: '_red', component: Redirect },
     { path: 'test', component: Test },
     { path: '**', component: NotFound }
 ];
