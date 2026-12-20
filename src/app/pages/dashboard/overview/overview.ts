@@ -28,7 +28,7 @@ export class Overview implements OnInit {
     private service = inject(UserService);
     private log = inject(Logger).debug;
 
-    private plan = signal<UserPlan | null>(null);
+    readonly plan = signal<UserPlan | null>(null);
 
     ngOnInit(): void {
         this.log("User Dashboard", "overview initialized");
