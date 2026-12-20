@@ -51,3 +51,12 @@ export interface UserResponse {
   consumerType: UserConsumerType;
   plan: UserPlan | null;
 }
+
+export interface UserProfile {
+  fullname: string;
+  nationalCode: number;
+  phoneNumber: number;
+  email: string;
+  post: string;
+  consumerType: UserConsumerType;
+}

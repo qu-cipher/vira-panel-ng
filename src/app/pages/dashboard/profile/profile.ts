@@ -1,4 +1,4 @@
-import { Component, computed, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, OnInit, signal } from '@angular/core';
 import { DashHeader } from '../../../layout/dash-header/dash-header';
 import { TitleInput } from '../../../components/title-input/title-input';
 import { Button } from '../../../components/button/button';
@@ -47,6 +47,10 @@ import { Page } from '../../../components/page/page';
 import { Tabs } from '../../../components/tabs/tabs';
 import { Tab } from '../../../components/tab/tab';
 import { FormGrid } from '../../../components/form-grid/form-grid';
+import { UserService } from '../../../shared/user.service';
+import { Router } from '@angular/router';
+import { Logger } from '../../../shared/logger.service';
+import { ToastService } from '../../../shared/toast.service';
 
 @Component({
   imports: [DashHeader, TitleInput, Button, Dropdown, FileDrop, Page, Tabs, Tab, FormGrid],
@@ -54,29 +58,53 @@ import { FormGrid } from '../../../components/form-grid/form-grid';
   styleUrl: './profile.css',
   templateUrl: './profile.html',
 })
-export class Profile {
-  view = signal<views>('personal');
+export class Profile implements OnInit {
+    private toaster = inject(ToastService);
+    private router = inject(Router);
+    private service = inject(UserService);
+    private log = inject(Logger).debug;
+    
+    view = signal<views>('personal');
 
-  stateOptions = Object.keys(PROVINCES).map(toOption);
-  selectedState = signal<string | null>(null);
-  cityOptions = computed(() => (PROVINCES[this.selectedState() ?? ''] ?? []).map(toOption));
-  // resets to null whenever the selected state changes
-  selectedCity = linkedSignal<string | null, string | null>({
-    source: this.selectedState,
-    computation: () => null,
-  });
+    stateOptions = Object.keys(PROVINCES).map(toOption);
+    selectedState = signal<string | null>(null);
+    cityOptions = computed(() => (PROVINCES[this.selectedState() ?? ''] ?? []).map(toOption));
+    // resets to null whenever the selected state changes
+    selectedCity = linkedSignal<string | null, string | null>({
+        source: this.selectedState,
+        computation: () => null,
+    });
 
-  fileInput = signal<File[]>([]);
+    fileInput = signal<File[]>([]);
 
-  accountType = [
-    { value: 'personal', label: 'شخص حقیقی' },
-    { value: 'legal', label: 'شخص حقوقی' }
-  ];
+    accountType = [
+        { value: 'personal', label: 'شخص حقیقی' },
+        { value: 'legal', label: 'شخص حقوقی' }
+    ];
 
-  switchToPersonal() {
-    this.view.set('personal');
-  }
-  switchToLegal() {
-    this.view.set('legal');
-  }
+    switchToPersonal() {
+        this.view.set('personal');
+    }
+    switchToLegal() {
+        this.view.set('legal');
+    }
+
+    ngOnInit(): void {
+        this.log("PROFILE", "Profile initialized");
+        
+        this.log("PROFILE", "Getting access token");
+
+        const accessToken = this.service.getToken();
+        if (!accessToken) {
+            this.log("PROFILE", "Token was not found");
+
+            this.toaster.show("دوباره وارد شوید", { kind: 'warn' });
+            this.router.navigate(['/auth/login']);
+            return;
+        }
+
+        this.service.getUserProfile(accessToken).subscribe({
+            
+        });
+    }
 }
