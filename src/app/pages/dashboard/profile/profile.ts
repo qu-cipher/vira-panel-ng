@@ -1,6 +1,7 @@
 import { Component, computed, inject, linkedSignal, OnInit, signal } from '@angular/core';
-import { form, required, email, pattern } from '@angular/forms/signals';
+import { form, required, email, pattern, applyWhenValue } from '@angular/forms/signals';
 import { PersonalModel, LegalModel } from '../../../shared/types/profile.model';
+import { UserProfile, UserConsumerType } from '../../../shared/types/user.model';
 import { DashHeader } from '../../../layout/dash-header/dash-header';
 import { TitleInput } from '../../../components/title-input/title-input';
 import { Button } from '../../../components/button/button';
@@ -71,11 +72,11 @@ export class Profile implements OnInit {
 
     // --- form models (mirrors the auth page pattern) ---
     personal = signal<PersonalModel>({
-        fullname: '',
-        nationalCode: '',
-        phoneNumber: '',
-        email: '',
-        post: '',
+        fullname: null,
+        nationalCode: null,
+        phoneNumber: null,
+        email: null,
+        post: null,
         accountType: null,
     });
 
@@ -95,10 +96,16 @@ export class Profile implements OnInit {
     personalForm = form(this.personal, (p) => {
         required(p.fullname, { message: 'نام و نام خانوادگی نمی‌تواند خالی باشد.' });
         required(p.nationalCode, { message: 'کد ملی نمی‌تواند خالی باشد.' });
-        pattern(p.nationalCode, /^\d{10}$/, { message: 'کد ملی باید ۱۰ رقم باشد.' });
+        applyWhenValue(p.nationalCode, (v): v is string => v !== null, (s) =>
+            pattern(s, /^\d{10}$/, { message: 'کد ملی باید ۱۰ رقم باشد.' }),
+        );
         required(p.phoneNumber, { message: 'شماره همراه نمی‌تواند خالی باشد.' });
-        pattern(p.phoneNumber, /^(\+98|0)?9\d{9}$/, { message: 'شماره همراه معتبر نیست.' });
-        email(p.email, { message: 'ایمیل معتبر نیست.' });
+        applyWhenValue(p.phoneNumber, (v): v is string => v !== null, (s) =>
+            pattern(s, /^(\+98|0)?9\d{9}$/, { message: 'شماره همراه معتبر نیست.' }),
+        );
+        applyWhenValue(p.email, (v): v is string => v !== null, (s) =>
+            email(s, { message: 'ایمیل معتبر نیست.' }),
+        );
         required(p.post, { message: 'سمت نمی‌تواند خالی باشد.' });
     });
 
@@ -159,7 +166,21 @@ export class Profile implements OnInit {
         }
 
         this.service.getUserProfile(accessToken).subscribe({
-            // todo
+            next: (profile: UserProfile) => {
+                this.log("PROFILE", "User profile fetched, populating personal form");
+
+                this.personal.update(() => ({
+                    fullname: profile.fullname,
+                    nationalCode: profile.nationalCode,
+                    phoneNumber: profile.phoneNumber,
+                    email: profile.email,
+                    post: profile.post,
+                    accountType: profile.consumerType === UserConsumerType.LEGAL ? 'legal' : 'personal',
+                }));
+            },
+            error: () => {
+                this.log("PROFILE", "Failed to fetch user profile");
+            },
         });
     }
 }
