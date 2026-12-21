@@ -54,8 +54,8 @@ export interface UserResponse {
 
 export interface UserProfile {
   fullname: string;
-  nationalCode: number;
-  phoneNumber: number;
+  nationalCode: string;
+  phoneNumber: string;
   email: string;
   post: string;
   consumerType: UserConsumerType;
