@@ -1,4 +1,6 @@
 import { Component, computed, inject, linkedSignal, OnInit, signal } from '@angular/core';
+import { form, required, email, pattern } from '@angular/forms/signals';
+import { PersonalModel, LegalModel } from '../../../shared/types/profile.model';
 import { DashHeader } from '../../../layout/dash-header/dash-header';
 import { TitleInput } from '../../../components/title-input/title-input';
 import { Button } from '../../../components/button/button';
@@ -47,13 +49,14 @@ import { Page } from '../../../components/page/page';
 import { Tabs } from '../../../components/tabs/tabs';
 import { Tab } from '../../../components/tab/tab';
 import { FormGrid } from '../../../components/form-grid/form-grid';
+import { Field } from '../../../components/field/field';
 import { UserService } from '../../../shared/user.service';
 import { Router } from '@angular/router';
 import { Logger } from '../../../shared/logger.service';
 import { ToastService } from '../../../shared/toast.service';
 
 @Component({
-  imports: [DashHeader, TitleInput, Button, Dropdown, FileDrop, Page, Tabs, Tab, FormGrid],
+  imports: [DashHeader, TitleInput, Button, Dropdown, FileDrop, Page, Tabs, Tab, FormGrid, Field],
   selector: 'vira-profile',
   styleUrl: './profile.css',
   templateUrl: './profile.html',
@@ -65,6 +68,53 @@ export class Profile implements OnInit {
     private log = inject(Logger).debug;
     
     view = signal<views>('personal');
+
+    // --- form models (mirrors the auth page pattern) ---
+    personal = signal<PersonalModel>({
+        fullname: '',
+        nationalCode: '',
+        phoneNumber: '',
+        email: '',
+        post: '',
+        accountType: null,
+    });
+
+    legal = signal<LegalModel>({
+        companyName: '',
+        nationalId: '',
+        economicCode: '',
+        registrationNumber: '',
+        phone: '',
+        postalCode: '',
+        state: null,
+        city: null,
+        address: '',
+        establishmentDoc: null,
+    });
+
+    personalForm = form(this.personal, (p) => {
+        required(p.fullname, { message: 'نام و نام خانوادگی نمی‌تواند خالی باشد.' });
+        required(p.nationalCode, { message: 'کد ملی نمی‌تواند خالی باشد.' });
+        pattern(p.nationalCode, /^\d{10}$/, { message: 'کد ملی باید ۱۰ رقم باشد.' });
+        required(p.phoneNumber, { message: 'شماره همراه نمی‌تواند خالی باشد.' });
+        pattern(p.phoneNumber, /^(\+98|0)?9\d{9}$/, { message: 'شماره همراه معتبر نیست.' });
+        email(p.email, { message: 'ایمیل معتبر نیست.' });
+        required(p.post, { message: 'سمت نمی‌تواند خالی باشد.' });
+    });
+
+    legalForm = form(this.legal, (l) => {
+        required(l.companyName, { message: 'نام شرکت/سازمان نمی‌تواند خالی باشد.' });
+        required(l.nationalId, { message: 'شناسه ملی نمی‌تواند خالی باشد.' });
+        required(l.economicCode, { message: 'کد اقتصادی نمی‌تواند خالی باشد.' });
+        required(l.registrationNumber, { message: 'شماره ثبت نمی‌تواند خالی باشد.' });
+        required(l.phone, { message: 'تلفن ثابت نمی‌تواند خالی باشد.' });
+        pattern(l.phone, /^0\d{9,10}$/, { message: 'تلفن ثابت معتبر نیست.' });
+        required(l.postalCode, { message: 'کدپستی نمی‌تواند خالی باشد.' });
+        pattern(l.postalCode, /^\d{10}$/, { message: 'کدپستی باید ۱۰ رقم باشد.' });
+        required(l.state, { message: 'استان را انتخاب کنید.' });
+        required(l.city, { message: 'شهر را انتخاب کنید.' });
+        required(l.address, { message: 'نشانی کامل نمی‌تواند خالی باشد.' });
+    });
 
     stateOptions = Object.keys(PROVINCES).map(toOption);
     selectedState = signal<string | null>(null);
@@ -89,6 +139,11 @@ export class Profile implements OnInit {
         this.view.set('legal');
     }
 
+    save() {
+        this.personalForm().markAsTouched();
+        this.legalForm().markAsTouched();
+    }
+
     ngOnInit(): void {
         this.log("PROFILE", "Profile initialized");
         
@@ -104,7 +159,7 @@ export class Profile implements OnInit {
         }
 
         this.service.getUserProfile(accessToken).subscribe({
-            
+            // todo
         });
     }
 }

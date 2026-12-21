@@ -8,53 +8,88 @@
     <vira-form-grid>
       @switch (this.view()) {
         @case ('personal') {
-        <vira-title-input title="نام و نام خانوادگی" />
-        <vira-title-input title="کد ملی" />
-        <vira-title-input
-          title="شماره همراه"
-          desc="پیامک‌های یادآوری و هشدار به این شماره ارسال می‌شود"
-        >
-        <vira-button kind="ocean">تایید</vira-button>
-        </vira-title-input>
-        <vira-title-input title="ایمیل" />
-        <vira-title-input title="سمت" />
-        <vira-dropdown
-          title="نوع حساب"
-          [options]="accountType"
-        />
+        <vira-field [field]="personalForm.fullname">
+          <vira-title-input title="نام و نام خانوادگی" [to]="personalForm.fullname" />
+        </vira-field>
+        <vira-field [field]="personalForm.nationalCode">
+          <vira-title-input title="کد ملی" [to]="personalForm.nationalCode" />
+        </vira-field>
+        <vira-field [field]="personalForm.phoneNumber">
+          <vira-title-input
+            title="شماره همراه"
+            desc="پیامک‌های یادآوری و هشدار به این شماره ارسال می‌شود"
+            [to]="personalForm.phoneNumber"
+          >
+            <vira-button kind="ocean">تایید</vira-button>
+          </vira-title-input>
+        </vira-field>
+        <vira-field [field]="personalForm.email">
+          <vira-title-input title="ایمیل" [to]="personalForm.email" />
+        </vira-field>
+        <vira-field [field]="personalForm.post">
+          <vira-title-input title="سمت" [to]="personalForm.post" />
+        </vira-field>
+        <vira-field [field]="personalForm.accountType">
+          <vira-dropdown
+            title="نوع حساب"
+            [options]="accountType"
+            [to]="personalForm.accountType"
+          />
+        </vira-field>
         }
         @case ('legal') {
-          <vira-title-input title="نام شرکت/سازمان" required />
-          <vira-title-input title="شناسه ملی" required />
-          <vira-title-input title="کد اقتصادی" required />
-          <vira-title-input title="شماره ثبت" required />
-          <vira-title-input title="تلفن ثابت" required />
-          <vira-title-input title="کدپستی" required />
-          <vira-dropdown
-            title="استان"
-            required
-            [options]="stateOptions"
-            [(value)]="selectedState"
-          />
-          <vira-dropdown
-            title="شهر"
-            required
-            [options]="cityOptions()"
-            [(value)]="selectedCity"
-            [disabled]="!selectedState()"
-            [placeholder]="selectedState() ? 'انتخاب کنید' : 'ابتدا استان را انتخاب کنید'"
-          />
-          <vira-title-input title="نشانی کامل" class="col-span-2" required />
+          <vira-field [field]="legalForm.companyName">
+            <vira-title-input title="نام شرکت/سازمان" required [to]="legalForm.companyName" />
+          </vira-field>
+          <vira-field [field]="legalForm.nationalId">
+            <vira-title-input title="شناسه ملی" required [to]="legalForm.nationalId" />
+          </vira-field>
+          <vira-field [field]="legalForm.economicCode">
+            <vira-title-input title="کد اقتصادی" required [to]="legalForm.economicCode" />
+          </vira-field>
+          <vira-field [field]="legalForm.registrationNumber">
+            <vira-title-input title="شماره ثبت" required [to]="legalForm.registrationNumber" />
+          </vira-field>
+          <vira-field [field]="legalForm.phone">
+            <vira-title-input title="تلفن ثابت" required [to]="legalForm.phone" />
+          </vira-field>
+          <vira-field [field]="legalForm.postalCode">
+            <vira-title-input title="کدپستی" required [to]="legalForm.postalCode" />
+          </vira-field>
+          <vira-field [field]="legalForm.state">
+            <vira-dropdown
+              title="استان"
+              required
+              [options]="stateOptions"
+              [(value)]="selectedState"
+              [to]="legalForm.state"
+            />
+          </vira-field>
+          <vira-field [field]="legalForm.city">
+            <vira-dropdown
+              title="شهر"
+              required
+              [options]="cityOptions()"
+              [(value)]="selectedCity"
+              [disabled]="!selectedState()"
+              [placeholder]="selectedState() ? 'انتخاب کنید' : 'ابتدا استان را انتخاب کنید'"
+              [to]="legalForm.city"
+            />
+          </vira-field>
+          <vira-field [field]="legalForm.address">
+            <vira-title-input title="نشانی کامل" class="col-span-2" required [to]="legalForm.address" />
+          </vira-field>
           <vira-file-drop
             class="col-span-2"
             title="آگهی تأسیس یا آخرین تغییرات (اختیاری)"
             innerTitle="بارگذاری فایل روزنامه رسمی"
             accept=".pdf,image/*"
             [(files)]="fileInput"
+            [to]="legalForm.establishmentDoc"
           />
         }
       }
     </vira-form-grid>
-    <vira-button kind="mint">ذخیره</vira-button>
+    <vira-button kind="mint" (click)="this.save()">ذخیره</vira-button>
   </div>
 </vira-page>
