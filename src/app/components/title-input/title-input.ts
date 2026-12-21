@@ -15,7 +15,7 @@ export class TitleInput {
   placeholder = input<string>('');
   value = model<string>('');
   // optional signal-forms binding; when provided, the input is bound to the field tree
-  to = input<FieldTree<string> | null>(null);
+  to = input<FieldTree<string | null> | null>(null);
 
   onInput(event: Event) {
     this.value.set((event.target as HTMLInputElement).value);
