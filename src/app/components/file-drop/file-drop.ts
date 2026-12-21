@@ -1,4 +1,5 @@
 import { booleanAttribute, Component, input, model, signal } from '@angular/core';
+import { FieldTree } from '@angular/forms/signals';
 
 @Component({
   imports: [],
@@ -16,6 +17,8 @@ export class FileDrop {
   required = input<boolean>(false, { transform: booleanAttribute });
   disabled = input<boolean>(false, { transform: booleanAttribute });
   files = model<File[]>([]);
+  // optional signal-forms binding; when provided, the first selected file is written to the field tree
+  to = input<FieldTree<File | null> | null>(null);
 
   isDragging = signal(false);
 
@@ -45,6 +48,15 @@ export class FileDrop {
 
   remove(file: File) {
     this.files.update((files) => files.filter((f) => f !== file));
+    this.syncToField();
+  }
+
+  private syncToField() {
+    const state = this.to();
+    if (state) {
+      state().value.set(this.files()[0] ?? null);
+      state().markAsTouched();
+    }
   }
 
   formatSize(bytes: number) {
@@ -59,6 +71,7 @@ export class FileDrop {
     if (accepted.length === 0) return;
     if (this.multiple()) this.files.update((files) => [...files, ...accepted]);
     else this.files.set([accepted[0]]);
+    this.syncToField();
   }
 
   private isAccepted(file: File) {

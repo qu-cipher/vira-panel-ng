@@ -9,5 +9,5 @@ import { FieldTree } from '@angular/forms/signals';
   host: { class: 'block' },
 })
 export class Field {
-  field = input.required<FieldTree<string>>();
+  field = input.required<FieldTree<unknown>>();
 }

@@ -8,6 +8,7 @@ import {
   model,
   signal,
 } from '@angular/core';
+import { FieldTree } from '@angular/forms/signals';
 
 export interface DropdownOption {
   value: string;
@@ -35,6 +36,8 @@ export class Dropdown {
   disabled = input<boolean>(false, { transform: booleanAttribute });
   desc = input<string>('');
   value = model<string | null>(null);
+  // optional signal-forms binding; when provided, selection is written to the field tree
+  to = input<FieldTree<string | null> | null>(null);
 
   id = `vira-dropdown-${nextId++}`;
   isOpen = signal(false);
@@ -59,7 +62,16 @@ export class Dropdown {
 
   select(option: DropdownOption) {
     this.value.set(option.value);
+    this.syncToField(option.value);
     this.close();
+  }
+
+  private syncToField(value: string | null) {
+    const state = this.to();
+    if (state) {
+      state().value.set(value);
+      state().markAsTouched();
+    }
   }
 
   optionId(index: number) {
