@@ -53,10 +53,22 @@ export interface UserResponse {
 }
 
 export interface UserProfile {
-  fullname: string;
-  nationalCode: string;
-  phoneNumber: string;
-  email: string;
-  post: string;
-  consumerType: UserConsumerType;
+  fullname: string | null;
+  nationalCode: string | null;
+  phoneNumber: string | null;
+  email: string | null;
+  consumerType: UserConsumerType | null;
+}
+
+export interface LegalModel {
+  companyName: string;
+  nationalId: string;
+  economicCode: string;
+  registrationNumber: string;
+  phone: string;
+  postalCode: string;
+  state: string | null;
+  city: string | null;
+  address: string;
+  establishmentDoc: File | null;
 }
