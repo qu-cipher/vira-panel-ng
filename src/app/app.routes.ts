@@ -12,6 +12,7 @@ import { Settings } from './pages/dashboard/settings/settings';
 import { Test } from './pages/test/test';
 import { Admin } from './pages/admin/admin';
 import { Redirect } from './pages/redirect/redirect';
+import { Pricing } from './pages/admin/pricing/pricing';
 
 export const routes: Routes = [
     { path: '', component: Home },
@@ -33,10 +34,8 @@ export const routes: Routes = [
         path: 'admin',
         component: Admin,
         children: [
-            {
-                path: '',
-                component: AdminOverview
-            },
+            { path: '', component: AdminOverview },
+            { path: 'pricing', component: Pricing },
         ],
     },
     { path: '_red', component: Redirect },
