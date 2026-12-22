@@ -48,7 +48,7 @@
             <li
               [id]="optionId(i)"
               role="option"
-              [attr.aria-selected]="option.value === this.value()"
+              [attr.aria-selected]="option.value === this.displayValue()"
               class="px-2 py-1.5 rounded-md cursor-pointer select-none"
               [class]="optionClass(option, i)"
               (click)="select(option)"

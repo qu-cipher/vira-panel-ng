@@ -42,7 +42,16 @@ export class Dropdown {
   id = `vira-dropdown-${nextId++}`;
   isOpen = signal(false);
   activeIndex = signal(-1);
-  selected = computed(() => this.options().find((o) => o.value === this.value()));
+
+  // The value currently shown on the trigger. When bound to a form field via [to],
+  // the field is the source of truth, so values set on the form model are displayed;
+  // otherwise the internal value model is used.
+  displayValue = computed<string | null>(() => {
+    const field = this.to();
+    return field ? field().value() : this.value();
+  });
+
+  selected = computed(() => this.options().find((o) => o.value === this.displayValue()));
 
   toggle() {
     if (this.isOpen()) this.close();
@@ -51,7 +60,7 @@ export class Dropdown {
 
   open() {
     if (this.disabled() || this.options().length === 0) return;
-    const index = this.options().findIndex((o) => o.value === this.value());
+    const index = this.options().findIndex((o) => o.value === this.displayValue());
     this.activeIndex.set(Math.max(index, 0));
     this.isOpen.set(true);
   }
@@ -81,7 +90,7 @@ export class Dropdown {
   optionClass(option: DropdownOption, index: number) {
     const active = index === this.activeIndex() ? 'bg-gray-100 dark:bg-gray-800' : '';
     const text =
-      option.value === this.value()
+      option.value === this.displayValue()
         ? 'text-black dark:text-white font-bold'
         : 'text-gray-700 dark:text-gray-300';
     return `${active} ${text}`;
