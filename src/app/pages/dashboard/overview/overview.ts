@@ -38,7 +38,7 @@ export class Overview implements OnInit {
             this.log("User Dashboard", "Token was not found");
 
             this.toaster.show("دوباره وارد شوید", { kind: 'warn' });
-            this.router.navigate(['/auth/login']);
+            this.router.navigate(['/auth']);
             return;
         }
 

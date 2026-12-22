@@ -55,7 +55,7 @@ export class UserService {
         });
     }
 
-    updateUserProfile(update: { fullname: string, email: string, post: string, nationalcode: number, phone: number }) {
-        return this.http.post<{ message: string, status: number }>(`${env.api}/user/update/user-profile`, update, { headers: { 'Authorization': `Bearer ${this.getToken()}` } });
+    updateUserProfile(update: UserProfile) {
+        return this.http.put<{ message: string, status: number }>(`${env.api}/user/update/profile`, update, { headers: { 'Authorization': `Bearer ${this.getToken()}` } });
     }
 }
